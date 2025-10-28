@@ -65,8 +65,7 @@ and the ``weight`` rounded to the nearest integer.
 
 .. admonition:: MySQL and MariaDB
 
-    Functional indexes are ignored with MySQL < 8.0.13 and MariaDB as neither
-    supports them.
+    Functional indexes are ignored with MariaDB.
 
 ``fields``
 ----------

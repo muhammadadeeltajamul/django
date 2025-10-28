@@ -110,7 +110,7 @@ class Tests(TestCase):
             msg = "MariaDB 10.6 or later is required (found 10.5)."
         else:
             mocked_get_database_version.return_value = (8, 0, 4)
-            msg = "MySQL 8.0.11 or later is required (found 8.0.4)."
+            msg = "MySQL 8.4.0 or later is required (found 8.0.4)."
 
         with self.assertRaisesMessage(NotSupportedError, msg):
             connection.check_database_version_supported()

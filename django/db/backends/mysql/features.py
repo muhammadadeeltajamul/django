@@ -66,7 +66,7 @@ class DatabaseFeatures(BaseDatabaseFeatures):
         if self.connection.mysql_is_mariadb:
             return (10, 6)
         else:
-            return (8, 0, 11)
+            return (8, 4, 0)
 
     @cached_property
     def test_collations(self):
@@ -107,18 +107,8 @@ class DatabaseFeatures(BaseDatabaseFeatures):
         if not self.supports_explain_analyze:
             skips.update(
                 {
-                    "MariaDB and MySQL >= 8.0.18 specific.": {
+                    "MariaDB and MySQL >= 8.4.0 specific.": {
                         "queries.test_explain.ExplainTests.test_mysql_analyze",
-                    },
-                }
-            )
-        if self.connection.mysql_version < (8, 0, 31):
-            skips.update(
-                {
-                    "Nesting of UNIONs at the right-hand side is not supported on "
-                    "MySQL < 8.0.31": {
-                        "queries.test_qs_combinators.QuerySetSetOperationTests."
-                        "test_union_nested"
                     },
                 }
             )
@@ -188,9 +178,7 @@ class DatabaseFeatures(BaseDatabaseFeatures):
 
     @cached_property
     def supports_column_check_constraints(self):
-        if self.connection.mysql_is_mariadb:
-            return True
-        return self.connection.mysql_version >= (8, 0, 16)
+        return True
 
     supports_table_check_constraints = property(
         operator.attrgetter("supports_column_check_constraints")
@@ -198,9 +186,7 @@ class DatabaseFeatures(BaseDatabaseFeatures):
 
     @cached_property
     def can_introspect_check_constraints(self):
-        if self.connection.mysql_is_mariadb:
-            return True
-        return self.connection.mysql_version >= (8, 0, 16)
+        return True
 
     @cached_property
     def has_select_for_update_of(self):
@@ -208,22 +194,14 @@ class DatabaseFeatures(BaseDatabaseFeatures):
 
     @cached_property
     def supports_explain_analyze(self):
-        return self.connection.mysql_is_mariadb or self.connection.mysql_version >= (
-            8,
-            0,
-            18,
-        )
+        return True
 
     @cached_property
     def supported_explain_formats(self):
         # Alias MySQL's TRADITIONAL to TEXT for consistency with other
         # backends.
         formats = {"JSON", "TEXT", "TRADITIONAL"}
-        if not self.connection.mysql_is_mariadb and self.connection.mysql_version >= (
-            8,
-            0,
-            16,
-        ):
+        if not self.connection.mysql_is_mariadb:
             formats.add("TREE")
         return formats
 
@@ -262,13 +240,12 @@ class DatabaseFeatures(BaseDatabaseFeatures):
         return (
             not self.connection.mysql_is_mariadb
             and self._mysql_storage_engine != "MyISAM"
-            and self.connection.mysql_version >= (8, 0, 13)
+            and self.connection.mysql_version >= (8, 4, 0)
         )
 
     @cached_property
     def supports_select_intersection(self):
-        is_mariadb = self.connection.mysql_is_mariadb
-        return is_mariadb or self.connection.mysql_version >= (8, 0, 31)
+        return True
 
     supports_select_difference = property(
         operator.attrgetter("supports_select_intersection")
@@ -276,9 +253,7 @@ class DatabaseFeatures(BaseDatabaseFeatures):
 
     @cached_property
     def supports_expression_defaults(self):
-        if self.connection.mysql_is_mariadb:
-            return True
-        return self.connection.mysql_version >= (8, 0, 13)
+        return True
 
     @cached_property
     def has_native_uuid_field(self):

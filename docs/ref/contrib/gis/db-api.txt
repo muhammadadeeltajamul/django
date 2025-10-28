@@ -445,7 +445,7 @@ are available on each spatial backend.
 =======================  =======  ====== ============ ============  ==========
 Aggregate                PostGIS  Oracle MariaDB      MySQL         SpatiaLite
 =======================  =======  ====== ============ ============  ==========
-:class:`Collect`         X               X (≥ 12.0.1) X (≥ 8.0.24)  X
+:class:`Collect`         X               X (≥ 12.0.1) X (≥ 8.4.0)  X
 :class:`Extent`          X        X                                 X
 :class:`Extent3D`        X
 :class:`MakeLine`        X                                          X

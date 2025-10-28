@@ -160,7 +160,7 @@ class ExplainTests(TestCase):
         self.assertIn("FORMAT=TRADITIONAL", captured_queries[0]["sql"])
 
     @unittest.skipUnless(
-        connection.vendor == "mysql", "MariaDB and MySQL >= 8.0.18 specific."
+        connection.vendor == "mysql", "MariaDB and MySQL specific."
     )
     def test_mysql_analyze(self):
         qs = Tag.objects.filter(name="test")
